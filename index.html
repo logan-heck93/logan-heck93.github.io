@@ -17,7 +17,7 @@
     <a href="#scope-desk"><span>01</span>Scoping<b>Scope Desk</b></a>
     <a href="#contractor-radar"><span>02</span>Custom solution<b>Contractor Radar</b></a>
     <a href="#ai-skills"><span>03</span>Making it repeatable<b>AI workflow skills</b></a>
-    <a href="practices.html"><span>+</span>How I work<b>Safety practices</b></a>
+    <a href="practices.html"><span>+</span>Practices<b>How I work</b></a>
   </nav>
   <aside class="note">
     <strong>About this page.</strong> These builds were made for my employer, so the code stays in its private repositories. What's here is a sample: write-ups and screenshots taken on invented demo data, with the company and customer names removed. I'm glad to walk through any of it live.
@@ -53,12 +53,12 @@
         <li><strong>Customer text is checked before it leaves.</strong> Overclaiming words are flagged in customer notes, and a security scan blocks the customer page if it contains another customer's name or anything shaped like a key.</li>
       </ul>
       <h3>Where it stands</h3>
-      <p>The ledger holds 117 capabilities. When I replayed past scoping calls through it, the engine matched my own routing on 9 of the 15 asks the ledger covers. The misses are written up, along with the gaps the replay exposed, and those set what gets added next.</p>
+      <p>The ledger holds 117 capabilities. When I replayed past scoping calls through it, the engine matched my own routing on 12 of the 15 asks the ledger covers. The misses are written up, along with the gaps the replay exposed, and those set what gets added next.</p>
     </div>
     <figure class="gallery" data-gallery>
       <div class="frames">
-        <img src="img/sd-0.webp" alt="A call transcript excerpt from an invented staffing firm listing seven asks" data-cap="1. The ask arrives: a transcript excerpt from the sales call (invented company).">
-        <img src="img/sd-1.webp" alt="The assistant lists seven needs and asks three questions" data-cap="2. It splits the paste into separate needs and asks only what's missing: 3 questions, not 20." hidden>
+        <img src="img/sd-0.webp" alt="A call transcript excerpt from an invented staffing firm listing its asks" data-cap="1. The ask arrives: a transcript excerpt from the sales call (invented company).">
+        <img src="img/sd-1.webp" alt="The assistant lists seven needs and asks three questions" data-cap="2. It splits the paste into separate needs and asks only what's missing: 3 questions instead of a full intake form." hidden>
         <img src="img/sd-2.webp" alt="Ledger summary: 12 rows back the ask, 9 checks ran" data-cap="3. Every claim is checked against the ledger, with the live checks timestamped." hidden>
         <img src="img/sd-3.webp" alt="Each need routed: in the product, guide, custom work, or confirming" data-cap="4. Each need gets a route. The ADP ask depends on one fact, so it says so instead of guessing." hidden>
       </div>
@@ -73,7 +73,7 @@
   <header class="case-head">
     <p class="stage">02 · Custom solution</p>
     <h2>Contractor Radar</h2>
-    <p class="sub">A board for staffing agencies' contract desks: no contract ends by accident, and nobody who comes free sits idle.</p>
+    <p class="sub">A board for staffing agencies' contract desks: it flags contracts ending soon and contractors coming free.</p>
     <dl class="facts">
       <div><dt>Built</dt><dd>2026, shaped across several customer requests</dd></div>
       <div><dt>Stack</dt><dd>Python engine on the product's REST API, single-file web board, 89 automated tests</dd></div>
@@ -92,9 +92,9 @@
       <ul>
         <li><strong>Dry run by default.</strong> The first run prints what it would change and writes nothing.</li>
         <li><strong>One command undoes it.</strong> <code>revert</code> removes every block and mark the tool has made.</li>
-        <li><strong>Every write is read back.</strong> The API can answer "success" and change nothing, so a write only counts once it shows up on the record.</li>
+        <li><strong>Every write is read back.</strong> A write only counts once it shows up on the record.</li>
         <li><strong>Keys stay with the customer.</strong> Settings and the API key live on their machine and are excluded from the repo.</li>
-        <li><strong>Tested against failure.</strong> The tests run the whole engine against a fake API that also fails on purpose: silent no-op writes, reads that stop early, dates shifted by time zone.</li>
+        <li><strong>Tested against failure.</strong> The tests run the whole engine against a fake API that fails on purpose in the ways real integrations do: writes that don't stick, reads that stop early, dates shifted by time zone.</li>
       </ul>
     </div>
     <figure class="gallery" data-gallery>
@@ -102,7 +102,7 @@
         <img src="img/cr-contracts.webp" alt="Contracts view with counts of free, ending and on-contract people" data-cap="Contracts: who is free to redeploy, who ends this week, and the last touch on each person.">
         <img src="img/cr-runway.webp" alt="Timeline of contract end dates grouped by client" data-cap="Runway: every contract on one timeline, grouped by client, with the next 14 days shaded." hidden>
         <img src="img/cr-clients.webp" alt="Clients view showing pending client changes and a review and push button" data-cap="Clients: what it will change in the system of record, shown for review before anything is pushed." hidden>
-        <img src="img/cr-revenue.webp" alt="Revenue view with weekly billing chart" data-cap="Revenue: the weekly billing cliff if nothing is extended, from the rates on each placement." hidden>
+        <img src="img/cr-revenue.webp" alt="Revenue view with weekly billing chart" data-cap="Revenue: what the board bills a week today, and how that falls week by week if nothing is extended." hidden>
         <img src="img/cr-compliance.webp" alt="Compliance view listing lapsed and expiring credentials" data-cap="Compliance (optional, read only): credentials that lapse before the contract they belong to ends." hidden>
       </div>
       <figcaption></figcaption>
@@ -116,7 +116,7 @@
   <header class="case-head">
     <p class="stage">03 · Making it repeatable</p>
     <h2>AI workflow skills</h2>
-    <p class="sub">33 packaged workflows that let a recruiter ask an AI assistant to do real work in their own account, safely.</p>
+    <p class="sub">32 packaged workflows that let a recruiter ask an AI assistant to do real work in their own account.</p>
     <dl class="facts">
       <div><dt>Built</dt><dd>2026, with a teammate contributing</dd></div>
       <div><dt>Stack</dt><dd>Model Context Protocol (MCP) over the product API; works in Claude and ChatGPT</dd></div>
@@ -133,9 +133,9 @@
       <p>Many started as one customer's request. Once one worked, it became a skill any customer could install instead of another one-off build.</p>
       <h3>Guardrails</h3>
       <ul>
-        <li><strong>Preview, then approve.</strong> 21 of the 33 skills can change data. Every one of them shows what it will change and waits for the user's approval first.</li>
+        <li><strong>Preview, then approve.</strong> Every skill that can change data shows what it will change and waits for the user's approval first.</li>
         <li><strong>The user's own permissions.</strong> The assistant acts as the signed-in user, so it can't reach anything they couldn't already.</li>
-        <li><strong>Facts are tested, not assumed.</strong> API behaviour is proven on a test account before it goes into a skill. One test found a filter the API silently ignored, which had been returning the whole database instead of one job's candidates. Eight skills were corrected.</li>
+        <li><strong>Facts are tested, not assumed.</strong> API behaviour is proven on a test account before it goes into a skill. One test caught a documented parameter that didn't behave as written, and eight skills were corrected.</li>
         <li><strong>Leak check before every release.</strong> A scan blocks internal names and customer references from shipping in a pack.</li>
       </ul>
     </div>
@@ -148,18 +148,18 @@
         <li><span class="who">Recruiter approves</span>Approves, narrows the set, or stops. Only then does it write.</li>
       </ol>
       <div class="mix">
-        <div><b>14</b><span>Data cleanup</span></div>
+        <div><b>13</b><span>Data cleanup</span></div>
         <div><b>12</b><span>Recruiting</span></div>
         <div><b>7</b><span>Insights</span></div>
       </div>
-      <figcaption>How a skill that changes data runs, and how the 33 split by type.</figcaption>
+      <figcaption>How a skill that changes data runs, and how the 32 split by type.</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="wrap closer">
   <h2>How I work</h2>
-  <p>Most of these builds touch a customer's live business data, so the habits matter more than any one tool: reversible writes, test batches first, short-lived access, and AI that assists without making data decisions. I've written them up, including two mistakes that shaped them.</p>
+  <p>Most of these builds touch a customer's live business data, so I keep a few habits on every job: reversible writes, test batches first, short-lived access, and AI that assists without making data decisions. I've written them up, including two mistakes that shaped them.</p>
   <p><a class="btn" href="practices.html">Read the practices →</a></p>
 </section>
 </main>
