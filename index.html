@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logan Heck · Selected work</title>
+<meta name="description" content="Selected customer-facing builds by Logan Heck: scoping, custom solutions and AI workflows on a live product API. Screenshots on invented data.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap hero">
+  <p class="eyebrow">Logan Heck · Charlotte, NC</p>
+  <h1>I lead a customer-facing consulting team, and I build the tools behind the work.</h1>
+  <p class="lede">My team onboards customers onto a B2B recruiting platform: data migrations, set-up, and the custom asks that come out of a sale. Alongside running the team, I build what customers and my team need when the product doesn't cover it yet. Below are three of those builds, one for each stage of the job: scoping, building a solution, and making it repeatable.</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#scope-desk"><span>01</span>Scoping<b>Scope Desk</b></a>
+    <a href="#contractor-radar"><span>02</span>Custom solution<b>Contractor Radar</b></a>
+    <a href="#ai-skills"><span>03</span>Making it repeatable<b>AI workflow skills</b></a>
+    <a href="practices.html"><span>+</span>How I work<b>Safety practices</b></a>
+  </nav>
+  <aside class="note">
+    <strong>About this page.</strong> These builds were made for my employer, so the code stays in its private repositories. What's here is a sample: write-ups and screenshots taken on invented demo data, with the company and customer names removed. I'm glad to walk through any of it live.
+  </aside>
+</header>
+
+<main>
+<!-- 01 Scope Desk -->
+<section class="case wrap" id="scope-desk">
+  <header class="case-head">
+    <p class="stage">01 · Scoping</p>
+    <h2>Scope Desk</h2>
+    <p class="sub">Turns a customer's custom asks from a sales call into an honest answer for each one, before anything is promised.</p>
+    <dl class="facts">
+      <div><dt>Built</dt><dd>Oct to Nov 2026</dd></div>
+      <div><dt>Stack</dt><dd>Python rules engine, scheduled checks against a test account, GitHub Actions</dd></div>
+      <div><dt>Status</dt><dd>Engine and evidence ledger built and tested. The chat front end is written, not deployed.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cols stack">
+    <div class="prose">
+      <h3>The problem</h3>
+      <p>Custom asks get agreed on sales calls and land on the onboarding team weeks later, often with no record of what was said. Every ask then has to be researched from scratch: does the product already do it, can the customer set it up themselves, or does it need engineering?</p>
+      <h3>What I built</h3>
+      <p>A rules engine backed by a ledger of what the product can and can't do. Each row carries its evidence and a date. A rep pastes the ask, the assistant asks only the questions the paste didn't answer, and the engine routes each need: already in the product, a set-up guide the customer follows, custom work for product to decide on, or "confirming".</p>
+      <p>The engine writes three things from one source: a plain one-page answer for the customer, a handoff packet for the onboarding team, and draft tickets from the team's real templates.</p>
+      <h3>How it stays honest</h3>
+      <ul>
+        <li><strong>It never guesses.</strong> A need with no ledger row goes to "confirming" and comes to me, not to the customer.</li>
+        <li><strong>"Proven" has to be earned.</strong> A row only counts as proven once it has run on a test account or at a customer. Code or docs alone only get it to "partly proven".</li>
+        <li><strong>Its own claims get checked.</strong> A scheduled job re-runs read-only checks against a test account and flags any row that has stopped being true.</li>
+        <li><strong>Customer text is checked before it leaves.</strong> Overclaiming words are flagged in customer notes, and a security scan blocks the customer page if it contains another customer's name or anything shaped like a key.</li>
+      </ul>
+      <h3>Where it stands</h3>
+      <p>The ledger holds 117 capabilities. When I replayed past scoping calls through it, the engine matched my own routing on 9 of the 15 asks the ledger covers. The misses are written up, along with the gaps the replay exposed, and those set what gets added next.</p>
+    </div>
+    <figure class="gallery" data-gallery>
+      <div class="frames">
+        <img src="img/sd-0.webp" alt="A call transcript excerpt from an invented staffing firm listing seven asks" data-cap="1. The ask arrives: a transcript excerpt from the sales call (invented company).">
+        <img src="img/sd-1.webp" alt="The assistant lists seven needs and asks three questions" data-cap="2. It splits the paste into separate needs and asks only what's missing: 3 questions, not 20." hidden>
+        <img src="img/sd-2.webp" alt="Ledger summary: 12 rows back the ask, 9 checks ran" data-cap="3. Every claim is checked against the ledger, with the live checks timestamped." hidden>
+        <img src="img/sd-3.webp" alt="Each need routed: in the product, guide, custom work, or confirming" data-cap="4. Each need gets a route. The ADP ask depends on one fact, so it says so instead of guessing." hidden>
+      </div>
+      <figcaption></figcaption>
+      <div class="controls"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 Contractor Radar -->
+<section class="case wrap" id="contractor-radar">
+  <header class="case-head">
+    <p class="stage">02 · Custom solution</p>
+    <h2>Contractor Radar</h2>
+    <p class="sub">A board for staffing agencies' contract desks: no contract ends by accident, and nobody who comes free sits idle.</p>
+    <dl class="facts">
+      <div><dt>Built</dt><dd>2026, shaped across several customer requests</dd></div>
+      <div><dt>Stack</dt><dd>Python engine on the product's REST API, single-file web board, 89 automated tests</dd></div>
+      <div><dt>Status</dt><dd>Delivered as a package customers install and run on their own machine.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cols stack">
+    <div class="prose">
+      <h3>The problem</h3>
+      <p>Agencies that place contractors needed the same answers every week: who finishes this week, who is free to put forward, and why did someone get submitted to a new client while still on contract? The answers sat in placement records nobody was watching.</p>
+      <h3>What I built</h3>
+      <p>It reads every contract placement, blocks each contractor until the day after their last day, marks each client while someone is on site, and nudges the team before a contract ends. From the board they can extend a contract or let it end. Other views show the weekly billing cliff and credentials (right to work, background checks, visas) that lapse before a contract ends.</p>
+      <p>The core stays shared, and each customer's changes live on their own branch, so one agency's set-up never shows up for another.</p>
+      <h3>How it handles customer data</h3>
+      <ul>
+        <li><strong>Dry run by default.</strong> The first run prints what it would change and writes nothing.</li>
+        <li><strong>One command undoes it.</strong> <code>revert</code> removes every block and mark the tool has made.</li>
+        <li><strong>Every write is read back.</strong> The API can answer "success" and change nothing, so a write only counts once it shows up on the record.</li>
+        <li><strong>Keys stay with the customer.</strong> Settings and the API key live on their machine and are excluded from the repo.</li>
+        <li><strong>Tested against failure.</strong> The tests run the whole engine against a fake API that also fails on purpose: silent no-op writes, reads that stop early, dates shifted by time zone.</li>
+      </ul>
+    </div>
+    <figure class="gallery" data-gallery>
+      <div class="frames">
+        <img src="img/cr-contracts.webp" alt="Contracts view with counts of free, ending and on-contract people" data-cap="Contracts: who is free to redeploy, who ends this week, and the last touch on each person.">
+        <img src="img/cr-runway.webp" alt="Timeline of contract end dates grouped by client" data-cap="Runway: every contract on one timeline, grouped by client, with the next 14 days shaded." hidden>
+        <img src="img/cr-clients.webp" alt="Clients view showing pending client changes and a review and push button" data-cap="Clients: what it will change in the system of record, shown for review before anything is pushed." hidden>
+        <img src="img/cr-revenue.webp" alt="Revenue view with weekly billing chart" data-cap="Revenue: the weekly billing cliff if nothing is extended, from the rates on each placement." hidden>
+        <img src="img/cr-compliance.webp" alt="Compliance view listing lapsed and expiring credentials" data-cap="Compliance (optional, read only): credentials that lapse before the contract they belong to ends." hidden>
+      </div>
+      <figcaption></figcaption>
+      <div class="controls"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 AI skills -->
+<section class="case wrap" id="ai-skills">
+  <header class="case-head">
+    <p class="stage">03 · Making it repeatable</p>
+    <h2>AI workflow skills</h2>
+    <p class="sub">33 packaged workflows that let a recruiter ask an AI assistant to do real work in their own account, safely.</p>
+    <dl class="facts">
+      <div><dt>Built</dt><dd>2026, with a teammate contributing</dd></div>
+      <div><dt>Stack</dt><dd>Model Context Protocol (MCP) over the product API; works in Claude and ChatGPT</dd></div>
+      <div><dt>Status</dt><dd>Shared with customers as a catalog and installable packs, and used by the customer success team.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cols">
+    <div class="prose">
+      <h3>The problem</h3>
+      <p>Once the product had an MCP connector, customers could point an AI assistant at their own data. But a general assistant doesn't know the product's quirks. It guesses field names, uses parameters that don't exist, and will happily bulk-edit the wrong records. The same custom asks also kept coming in one customer at a time.</p>
+      <h3>What I built</h3>
+      <p>A library of skills: written instructions an assistant loads for one job, with the product's real API behaviour built in. They cover data cleanup (duplicate merging, bulk field updates, normalising values), recruiting work (screening a job's applicants, building outreach lists, prep briefs) and reporting (compensation across a pipeline, a live leaderboard).</p>
+      <p>Many started as one customer's request. Once one worked, it became a skill any customer could install instead of another one-off build.</p>
+      <h3>Guardrails</h3>
+      <ul>
+        <li><strong>Preview, then approve.</strong> 21 of the 33 skills can change data. Every one of them shows what it will change and waits for the user's approval first.</li>
+        <li><strong>The user's own permissions.</strong> The assistant acts as the signed-in user, so it can't reach anything they couldn't already.</li>
+        <li><strong>Facts are tested, not assumed.</strong> API behaviour is proven on a test account before it goes into a skill. One test found a filter the API silently ignored, which had been returning the whole database instead of one job's candidates. Eight skills were corrected.</li>
+        <li><strong>Leak check before every release.</strong> A scan blocks internal names and customer references from shipping in a pack.</li>
+      </ul>
+    </div>
+    <figure class="diagram" aria-label="How a skill runs">
+      <ol class="flow">
+        <li><span class="who">Recruiter</span>Asks in plain English: "merge the duplicate companies in my account"</li>
+        <li><span class="who">Assistant + skill</span>Loads the matching skill: which calls to make, which traps to avoid</li>
+        <li><span class="who">Product API</span>Reads the account as that user, with their permissions</li>
+        <li class="gate"><span class="who">Preview</span>Shows exactly which records change and how. Nothing is written yet.</li>
+        <li><span class="who">Recruiter approves</span>Approves, narrows the set, or stops. Only then does it write.</li>
+      </ol>
+      <div class="mix">
+        <div><b>14</b><span>Data cleanup</span></div>
+        <div><b>12</b><span>Recruiting</span></div>
+        <div><b>7</b><span>Insights</span></div>
+      </div>
+      <figcaption>How a skill that changes data runs, and how the 33 split by type.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap closer">
+  <h2>How I work</h2>
+  <p>Most of these builds touch a customer's live business data, so the habits matter more than any one tool: reversible writes, test batches first, short-lived access, and AI that assists without making data decisions. I've written them up, including two mistakes that shaped them.</p>
+  <p><a class="btn" href="practices.html">Read the practices →</a></p>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Logan Heck · <a href="https://github.com/logan-heck93">github.com/logan-heck93</a></p>
+  <p class="muted">All people, companies and figures in screenshots are invented demo data.</p>
+</footer>
+<script src="gallery.js"></script>
+</body>
+</html>

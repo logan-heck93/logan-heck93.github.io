@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logan Heck · How I work</title>
+<meta name="description" content="The working rules Logan Heck uses on builds that touch customers' live data.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap doc hero">
+  <a class="back" href="index.html">← Selected work</a>
+  <p class="eyebrow">How I work</p>
+  <h1>Working rules for customer data</h1>
+  <p class="lede">Most of my builds touch a customer's live business data: their candidates, placements, job pages and contracts. Writing the code is usually the quicker part. The slower part is making sure nothing I run can damage that data, and that the customer can see what changed.</p>
+  <p>These are the rules I work by. Each came out of a real job, and two came out of mistakes.</p>
+
+  <h2>1. Every write can be undone</h2>
+  <p>Before I change anything in a customer's live system:</p>
+  <ol>
+    <li><strong>Take a backup export first.</strong> If I can't restore it, I don't touch it.</li>
+    <li><strong>State the scope in one line before running it:</strong> what changes, how many records, which fields. The customer sees that line before anything runs.</li>
+    <li><strong>Check at least two real records afterwards</strong>, starting with the examples the customer gave me. I report what I saw on the record, not what a script said.</li>
+    <li><strong>Send a plain summary</strong>, including anything that went wrong.</li>
+  </ol>
+  <p class="origin"><strong>Where it came from:</strong> on one fix, a script wrote to a field it shouldn't have. The backup and the record checks meant we caught it the same day, reverted it, and said so in the summary.</p>
+
+  <h2>2. Big loads go canary first, and the numbers must add up</h2>
+  <p>Loading tens of thousands of records into a live system fails quietly. The dangerous failure is the row that never arrives and never errors.</p>
+  <ul>
+    <li><strong>Canary first.</strong> On one restore of about 24,000 activity records, a 250-row file covering all 17 activity types went in before anything else. It proved every mapping choice on a set small enough to undo.</li>
+    <li><strong>Every batch carries every type.</strong> If a batch is missing a rare type, its mapping screen looks different and an unmapped value can hide.</li>
+    <li><strong>Reconcile every run:</strong> rows expected = loaded + skipped + errored. Any shortfall means something vanished.</li>
+    <li><strong>Write the rollback log as you go</strong>, not at the end, so an interrupted run doesn't lose its own undo.</li>
+  </ul>
+
+  <h2>3. Access is short-lived, scoped and cleaned up</h2>
+  <ul>
+    <li><strong>We set the expiry</strong> on any API token a customer issues us. I don't ask for open-ended access.</li>
+    <li><strong>Keys never appear in output</strong>, logs or chat. They live in a locked-down local file, and any key that gets pasted somewhere gets rotated.</li>
+    <li><strong>At close-out</strong> I delete the local key and ask the customer to delete the token. Backups holding personal data get deleted too.</li>
+    <li><strong>No direct database connections without sign-off</strong>, even when I've been given credentials. Moving data through new tooling is a policy question first and a technical one second.</li>
+  </ul>
+
+  <h2>4. Changes to live sites have a fallback</h2>
+  <p>When I moved a customer's live careers site onto a custom application form:</p>
+  <ul>
+    <li><strong>The original was backed up in the repo</strong>, so reverting was a paste.</li>
+    <li><strong>The new form only took over where it could work.</strong> Jobs without the right ID fell back to the original form, so the change couldn't break a single job.</li>
+    <li><strong>Every production test was reverted straight away and re-checked</strong> by reading the live file, not by assuming.</li>
+    <li><strong>The public endpoint never trusts IDs from the browser.</strong> It swaps the record ID for a short-lived token, so nobody can write onto someone else's record.</li>
+    <li><strong>Going live is a deliberate switch.</strong> One sync refused to run against the customer's live system without a flag set by hand, and had an off switch inside the customer's own app.</li>
+  </ul>
+  <p class="origin"><strong>Where it came from:</strong> during that project, a test version stayed live longer than it should have. Now every production test gets reverted and re-read before I move on.</p>
+
+  <h2>5. AI assists, code decides</h2>
+  <p>I use AI every day. I don't let it make the decisions that touch data.</p>
+  <ul>
+    <li><strong>AI can explain, draft and suggest.</strong> It's good at explaining an unclear field or drafting the customer email.</li>
+    <li><strong>It doesn't pick mappings, clean data or record outcomes.</strong> I've seen a model invent columns that weren't in the source file, and AI meeting notes mark a decision "aligned" that nobody agreed to. An AI error in a data step looks exactly like real data.</li>
+    <li><strong>So data steps are fixed rules with checks.</strong> A model only steps in where the rules can't match, and then only as a suggestion a person confirms.</li>
+    <li><strong>AI tools that act on live data get guardrails.</strong> In the <a href="index.html#ai-skills">AI workflow skills</a>, every skill that can change data shows a preview and waits for approval, and the assistant can only do what the signed-in user already could.</li>
+  </ul>
+
+  <h2>6. Customer work stays separated</h2>
+  <ul>
+    <li><strong>One customer never sees another's work.</strong> Customer-facing repos and internal repos are kept apart, and customer collaborators are only added to their own.</li>
+    <li><strong>Demos use invented data.</strong> Every screenshot on this site was taken on made-up records.</li>
+  </ul>
+
+  <p style="margin-top:48px"><a class="btn" href="index.html">← Back to selected work</a></p>
+</main>
+<footer class="wrap foot">
+  <p>Logan Heck · <a href="https://github.com/logan-heck93">github.com/logan-heck93</a></p>
+</footer>
+</body>
+</html>
