@@ -3,20 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logan Heck · How I work</title>
+<title>Logan Heck · Working rules for customer data</title>
 <meta name="description" content="The working rules Logan Heck uses on builds that touch customers' live data.">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1f5f5b">
+<link rel="canonical" href="https://logan-heck93.github.io/practices.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Logan Heck · Working rules for customer data">
+<meta property="og:description" content="Reversible writes, test batches and reconcile, short-lived keys, leak scans, and AI that suggests while code decides. Plus the incidents behind them.">
+<meta property="og:url" content="https://logan-heck93.github.io/practices.html">
+<meta property="og:image" content="https://logan-heck93.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap doc hero">
+<a class="skip" href="#main">Skip to content</a>
+<main class="wrap doc hero" id="main">
   <a class="back" href="index.html">← Selected work</a>
   <p class="eyebrow">How I work</p>
   <h1>Working rules for customer data</h1>
   <p class="lede">Most of my builds touch a customer's live business data: their candidates, placements, job pages and contracts. Writing the code is usually the quicker part. The slower part is making sure nothing I run can damage that data, and that the customer can see what changed.</p>
-  <p>These are the rules I work by. Each came out of a real job, and two came out of mistakes.</p>
+  <p>These are the rules I work by. Each came out of a real job. Two came out of incidents, written up at the end the way I'd want a team to write them up.</p>
+  <p>Several of them are also open source as <a href="https://github.com/logan-heck93/safe-sync">safe-sync</a>, a small tool with tests that prove each control works.</p>
 
-  <h2>1. Every write can be undone</h2>
+  <h2 id="undo">1. Every write can be undone</h2>
   <p>Before I change anything in a customer's live system:</p>
   <ol>
     <li><strong>Take a backup export first.</strong> If I can't restore it, I don't touch it.</li>
@@ -24,18 +35,17 @@
     <li><strong>Check at least two real records afterwards</strong>, starting with the examples the customer gave me. I report what I saw on the record, not what a script said.</li>
     <li><strong>Send a plain summary</strong>, including anything that went wrong.</li>
   </ol>
-  <p class="origin"><strong>Where it came from:</strong> on one fix, a script wrote to a field it shouldn't have. The backup and the record checks meant we caught it, reverted it, and said so in the summary.</p>
 
-  <h2>2. Big loads go canary first, and the numbers must add up</h2>
+  <h2 id="loads">2. Big loads go test batch first, and the numbers must add up</h2>
   <p>Loading tens of thousands of records into a live system fails quietly. The dangerous failure is the row that never arrives and never errors.</p>
   <ul>
-    <li><strong>Canary first.</strong> On one restore of about 24,000 activity records, a 250-row file covering all 17 activity types went in before anything else. It proved every mapping choice on a set small enough to undo.</li>
+    <li><strong>Test batch (canary) first.</strong> On one restore of about 24,000 activity records, a 250-row file covering all 17 activity types went in before anything else. It proved every mapping choice on a set small enough to undo.</li>
     <li><strong>Every batch carries every type.</strong> If a batch is missing a rare type, its mapping screen looks different and an unmapped value can hide.</li>
     <li><strong>Reconcile every run:</strong> rows expected = loaded + skipped + errored. Any shortfall means something vanished.</li>
     <li><strong>Write the rollback log as you go</strong>, not at the end, so an interrupted run doesn't lose its own undo.</li>
   </ul>
 
-  <h2>3. Access is short-lived, scoped and cleaned up</h2>
+  <h2 id="access">3. Access is short-lived, scoped and cleaned up</h2>
   <ul>
     <li><strong>We set the expiry</strong> on any API token a customer issues us. I don't ask for open-ended access.</li>
     <li><strong>Keys never appear in output</strong>, logs or chat. They live in a locked-down local file, and any key that gets pasted somewhere gets rotated.</li>
@@ -43,7 +53,7 @@
     <li><strong>No direct database connections without sign-off</strong>, even when I've been given credentials. Moving data through new tooling is a policy question first and a technical one second.</li>
   </ul>
 
-  <h2>4. Changes to live sites have a fallback</h2>
+  <h2 id="fallback">4. Changes to live sites have a fallback</h2>
   <p>When I moved a customer's live careers site onto a custom application form:</p>
   <ul>
     <li><strong>The original was backed up in the repo</strong>, so reverting was a paste.</li>
@@ -52,9 +62,8 @@
     <li><strong>The public endpoint never trusts IDs from the browser.</strong> It swaps the record ID for a short-lived token, so nobody can write onto someone else's record.</li>
     <li><strong>Going live is a deliberate switch.</strong> One sync refused to run against the customer's live system without a flag set by hand, and had an off switch inside the customer's own app.</li>
   </ul>
-  <p class="origin"><strong>Where it came from:</strong> during that project, a test version stayed live longer than it should have. Now every production test gets reverted and re-read before I move on.</p>
 
-  <h2>5. AI assists, code decides</h2>
+  <h2 id="ai">5. AI suggests, code decides</h2>
   <p>I use AI every day. I don't let it make the decisions that touch data.</p>
   <ul>
     <li><strong>AI can explain, draft and suggest.</strong> It's good at explaining an unclear field or drafting the customer email.</li>
@@ -63,11 +72,29 @@
     <li><strong>AI tools that act on live data get guardrails.</strong> In the <a href="index.html#ai-skills">AI workflow skills</a>, every skill that can change data shows a preview and waits for approval, and the assistant can only do what the signed-in user already could.</li>
   </ul>
 
-  <h2>6. Customer work stays separated</h2>
+  <h2 id="separation">6. Customer work stays separated, and gets scanned before it leaves</h2>
   <ul>
     <li><strong>One customer never sees another's work.</strong> Customer-facing repos and internal repos are kept apart, and customer collaborators are only added to their own.</li>
-    <li><strong>Demos use invented data.</strong> Every screenshot on this site was taken on made-up records.</li>
+    <li><strong>Leak scan before release.</strong> Anything customer-facing (a skill pack, a scoping answer page) is scanned for other customers' names and key-shaped strings, and blocked if it finds one.</li>
+    <li><strong>Demos use invented data.</strong> Every screenshot on this site was taken on made-up records, and every image was checked by eye, not just by a text scan, after a text scan once missed a logo inside an embedded screenshot.</li>
   </ul>
+
+  <h2 id="incidents">Incidents and what changed</h2>
+  <p>Two incidents shaped these rules.</p>
+
+  <h3>A script wrote to the wrong field</h3>
+  <div class="incident"><dl>
+    <dt>What happened</dt><dd>During a data fix in a customer's live system, a script wrote to a field it shouldn't have.</dd>
+    <dt>How it was caught</dt><dd>The backup taken before the run, and checks on real records afterwards.</dd>
+    <dt>Response</dt><dd>Reverted it, and said so in the summary to the customer.</dd>
+    <dt>What changed</dt><dd>Rule 1 as written above: backup first, the scope stated in one line before running, at least two real records checked after, and a plain summary that includes what went wrong.</dd>
+  </dl></div>
+
+  <h3>A test version stayed live</h3>
+  <div class="incident"><dl>
+    <dt>What happened</dt><dd>While moving a customer's careers site onto a custom application form, a test version stayed live longer than it should have.</dd>
+    <dt>What changed</dt><dd>Every production test is now reverted straight away and re-checked by reading the live file, before moving on. Going live became a deliberate switch, set by hand.</dd>
+  </dl></div>
 
   <p style="margin-top:48px"><a class="btn" href="index.html">← Back to selected work</a></p>
 </main>
