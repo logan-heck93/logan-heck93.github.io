@@ -202,3 +202,9 @@ figure { margin: 0; }
   .proof b { font-size: 26px; }
   .proof span { font-size: 12.5px; }
 }
+.lead-grid { display: grid; gap: 28px; margin-top: 8px; }
+@media (min-width: 900px) { .lead-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; } }
+.lead-grid .prose p { font-size: 16.5px; }
+.lead-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lead-list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; color: var(--ink-2); }
+.lead-list b { display: block; color: var(--ink); margin-bottom: 2px; }
