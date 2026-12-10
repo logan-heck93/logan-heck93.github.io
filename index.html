@@ -366,28 +366,6 @@
   </div>
 </section>
 
-<!-- Practices as code -->
-<section class="wrap band" id="code" aria-labelledby="code-h">
-  <div class="code-cta">
-    <div>
-      <p class="eyebrow">The practices, as code</p>
-      <h2 id="code-h">safe-sync</h2>
-      <p>A small open-source Python tool for pushing records into a REST API without hurting anything: dry run by default, a test batch that must cover every record type, reconcile, read-back, a one-command revert, and a leak scan that blocks the run. It ships with a mock API that fails on purpose (writes that don't stick, pagination that stops early, shifted time zones) and 63 tests. A script removes each control in turn and the tests must fail, every time.</p>
-      <p><a class="btn" href="https://github.com/logan-heck93/safe-sync">See the code on GitHub</a></p>
-    </div>
-<pre class="term" aria-label="Real safe-sync output: a dry run, then a run blocked by the leak scan"><span class="c">$ safe-sync plan contacts.csv --allow-pii email</span>
-DRY RUN: nothing will be written
-  create 7   update 0   skip 0
-  record types: company, contact, note
-
-<span class="c">$ safe-sync apply leaky.csv --allow-pii email --commit</span>
-leak scan  3 blocked:
-  row 3 'notes': looks like an API key (sk-t…[30 chars])
-  row 3 'notes': looks like a credential assignment (api_…[38 chars])
-  row 4 'notes': email address in a field not marked for contact details (jo.w…[20 chars])
-<span class="bad">STOPPED: nothing was sent</span></pre>
-  </div>
-</section>
 
 <p class="wrap quiet">Builds for my employer are shown as write-ups and screenshots on invented data; their code lives in private repositories. Glad to walk through any of it live.</p>
 </main>
