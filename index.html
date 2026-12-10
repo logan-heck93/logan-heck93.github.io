@@ -25,9 +25,9 @@
 <nav class="sitenav" aria-label="Sections" aria-hidden="true">
   <div class="wrap">
     <a class="me" href="#top" tabindex="-1">Logan Heck</a>
-    <a href="#trust" data-s="trust" tabindex="-1">Trust</a>
     <a href="#lead" data-s="lead" tabindex="-1">Leadership</a>
     <a href="#work" data-s="work scope-desk contractor-radar ai-skills" tabindex="-1">Selected work</a>
+    <a href="#trust" data-s="trust" tabindex="-1">Trust</a>
     <a href="#range" data-s="range" tabindex="-1">Body of work</a>
     <a href="practices.html" tabindex="-1">Working rules</a>
     <a class="cta" href="#contact" data-s="contact" tabindex="-1">Contact</a>
@@ -37,7 +37,7 @@
 <header class="wrap hero" id="top">
   <p class="eyebrow">Logan Heck · Charlotte, NC</p>
   <h1>I lead technical consulting teams, and I build the solutions they sell and deliver.</h1>
-  <p class="lede">Scoping engines, customer dashboards, data migrations and AI workflows, built on a B2B recruiting platform's API for customers and for my own team. Customer data gets handled like it's mine.</p>
+  <p class="lede">Scoping engines, customer dashboards, data migrations and AI workflows, built on a B2B recruiting platform's API for customers and for my own team. I handle customer data like it's mine.</p>
 
   <ul class="proof" aria-label="Proof points">
     <li><b>450+</b><span>customer data migrations delivered by teams I lead</span></li>
@@ -56,56 +56,17 @@
 
 <main id="main">
 
-<!-- Trust by design -->
-<section class="wrap band" id="trust" aria-labelledby="trust-h">
-  <p class="eyebrow">Trust by design</p>
-  <h2 id="trust-h">The hardest part of a customer solution is not breaking the customer's data.</h2>
-  <p class="sub">Writing the code is usually the quicker part. These six rules run through every build below, each with the place it's proven.</p>
-  <ol class="principles">
-    <li>
-      <h3>Dry run by default</h3>
-      <p>The first run prints what it would change and writes nothing.</p>
-      <p class="proved"><span>Proof</span> <a href="#contractor-radar">Contractor Radar ships this way to every customer.</a></p>
-    </li>
-    <li>
-      <h3>One-command revert</h3>
-      <p>The rollback log is written as each change lands, so even an interrupted run can undo itself.</p>
-      <p class="proved"><span>Proof</span> <a href="#contractor-radar"><code>revert</code> removes every block and mark the radar has made.</a></p>
-    </li>
-    <li>
-      <h3>Test batch, then reconcile</h3>
-      <p>A small batch covering every record type goes first. After each run, expected must equal loaded + skipped + errored.</p>
-      <p class="proved"><span>Proof</span> <a href="practices.html#loads">250 rows across all 17 types before a 24,000-record restore.</a></p>
-    </li>
-    <li>
-      <h3>Scoped, short-lived keys</h3>
-      <p>We set the expiry on every customer token, keys never reach logs or chat, and they're deleted at close-out.</p>
-      <p class="proved"><span>Proof</span> <a href="practices.html#access">No direct database access without sign-off, even with credentials in hand.</a></p>
-    </li>
-    <li>
-      <h3>Leak scan before release</h3>
-      <p>Anything customer-facing is scanned for other customers' names and key-shaped strings, and blocked if it finds one.</p>
-      <p class="proved"><span>Proof</span> <a href="#ai-skills">Runs on every AI skill pack and every scoping answer page.</a></p>
-    </li>
-    <li>
-      <h3>AI suggests, code decides</h3>
-      <p>Data steps are fixed rules with checks. A model only suggests, and a person confirms.</p>
-      <p class="proved"><span>Proof</span> <a href="#ai-skills">Every AI skill that writes shows a preview and waits for approval.</a></p>
-    </li>
-  </ol>
-  <p class="more"><a href="practices.html">The full working rules, and the incidents behind them →</a></p>
-</section>
-
 <!-- How I lead -->
 <section class="wrap band" id="lead" aria-labelledby="lead-h">
   <p class="eyebrow">How I lead</p>
   <h2 id="lead-h">I run the team, and I build what makes the team faster.</h2>
   <div class="lead-grid">
     <div class="prose">
-      <p>For three years I've led the technical consultants who take customers from signed deal to live: data migrations, onboarding, and the custom asks that come out of a sale. Teams I lead have delivered more than 450 migrations. Today that's a team of six; I've led teams of ten to fifteen.</p>
+      <p>For three years I've led the technical consultants who take customers from signed deal to live: data migrations, onboarding, and the custom asks that come out of a sale. Teams I lead have delivered more than 450 migrations. Today that's a team of six; I've led teams of ten to fifteen. This year my US and UK team closed 342 migrations from January to October, while median time to close fell from 72 days to 35.</p>
       <p>My rule for the team is the same as for the code: the safe way should also be the fast way. So when the same problem reaches the team twice, I turn it into a tool, a guide or a rule everyone uses.</p>
     </div>
     <ul class="lead-list">
+      <li><b>Helping sales win.</b> I support sales on complex deals with live prototypes and a reusable demo library.</li>
       <li><b>Scoping before promising.</b> The <a href="#scope-desk">scoping engine</a> gives sales an evidenced answer per ask and hands my team a packet, not a surprise.</li>
       <li><b>One-offs become products.</b> Custom asks that worked became <a href="#ai-skills">installable AI skills</a> any customer can use.</li>
       <li><b>Non-engineers get the tools too.</b> A Claude Code starter kit and a company-wide AI advisor let customer-facing staff answer technical questions themselves.</li>
@@ -241,7 +202,7 @@
       <h3>The problem</h3>
       <p>Once the product had an MCP connector, customers could point an AI assistant at their own data. But a general assistant doesn't know the product's quirks. It guesses field names, uses parameters that don't exist, and will happily bulk-edit the wrong records. The same custom asks also kept coming in one customer at a time.</p>
       <h3>What I built</h3>
-      <p>A library of skills: written instructions an assistant loads for one job, with the product's real API behaviour built in. They cover data cleanup (duplicate merging, bulk field updates, normalising values), recruiting work (screening a job's applicants, building outreach lists, prep briefs) and reporting (compensation across a pipeline, a live leaderboard).</p>
+      <p>A library of skills: written instructions an assistant loads for one job, with the product's real API behavior built in. They cover data cleanup (duplicate merging, bulk field updates, normalising values), recruiting work (screening a job's applicants, building outreach lists, prep briefs) and reporting (compensation across a pipeline, a live leaderboard).</p>
       <p>Many started as one customer's request. Once one worked, it became a skill any customer could install instead of another one-off build.</p>
     </div>
     <figure class="diagram" aria-label="How a skill runs">
@@ -268,11 +229,51 @@
       <tbody>
         <tr><td>The assistant bulk-edits the wrong records</td><td>Every skill that can change data shows a preview and waits for the user's approval.</td></tr>
         <tr><td>The assistant reaches data the user can't</td><td>It acts as the signed-in user, with that user's permissions and nothing more.</td></tr>
-        <tr><td>A skill relies on documented behaviour that isn't real</td><td>API behaviour is proven on a test account first. One test caught a parameter that didn't work as documented, and eight skills were corrected.</td></tr>
+        <tr><td>A skill relies on documented behavior that isn't real</td><td>API behavior is proven on a test account first. One test caught a parameter that didn't work as documented, and eight skills were corrected.</td></tr>
         <tr><td>Internal names or customer references ship in a pack</td><td>A leak scan blocks the release.</td></tr>
       </tbody>
     </table>
   </div>
+</section>
+
+<!-- Trust by design -->
+<section class="wrap band" id="trust" aria-labelledby="trust-h">
+  <p class="eyebrow">Trust by design</p>
+  <h2 id="trust-h">The hardest part of a customer solution is not breaking the customer's data.</h2>
+  <p class="sub">Writing the code is usually the quicker part. These six rules run through every build below, each with the place it's proven.</p>
+  <ol class="principles">
+    <li>
+      <h3>Dry run by default</h3>
+      <p>The first run prints what it would change and writes nothing.</p>
+      <p class="proved"><span>Proof</span> <a href="#contractor-radar">Contractor Radar ships this way to every customer.</a></p>
+    </li>
+    <li>
+      <h3>One-command revert</h3>
+      <p>The rollback log is written as each change lands, so even an interrupted run can undo itself.</p>
+      <p class="proved"><span>Proof</span> <a href="#contractor-radar">The <code>revert</code> command removes every block and mark the radar has made.</a></p>
+    </li>
+    <li>
+      <h3>Test batch, then reconcile</h3>
+      <p>A small batch covering every record type goes first. After each run, expected must equal loaded + skipped + errored.</p>
+      <p class="proved"><span>Proof</span> <a href="practices.html#loads">250 rows across all 17 types before a 24,000-record restore.</a></p>
+    </li>
+    <li>
+      <h3>Scoped, short-lived keys</h3>
+      <p>We set the expiry on every customer token, keys never reach logs or chat, and they're deleted at close-out.</p>
+      <p class="proved"><span>Proof</span> <a href="practices.html#access">No direct database access without sign-off, even with credentials in hand.</a></p>
+    </li>
+    <li>
+      <h3>Leak scan before release</h3>
+      <p>Anything customer-facing is scanned for other customers' names and key-shaped strings, and blocked if it finds one.</p>
+      <p class="proved"><span>Proof</span> <a href="#ai-skills">Runs on every AI skill pack and every scoping answer page.</a></p>
+    </li>
+    <li>
+      <h3>AI suggests, code decides</h3>
+      <p>Data steps are fixed rules with checks. A model only suggests, and a person confirms.</p>
+      <p class="proved"><span>Proof</span> <a href="#ai-skills">Every AI skill that writes shows a preview and waits for approval.</a></p>
+    </li>
+  </ol>
+  <p class="more"><a href="practices.html">The full working rules, and the incidents behind them →</a></p>
 </section>
 
 <!-- Body of work -->
@@ -310,7 +311,7 @@
       <article class="card">
         <p class="tags"><span class="tag cust">Customer</span></p>
         <h4>Resume parsing at scale, with cost modelling</h4>
-        <p>Bulk parsing for large resume back-catalogues, priced per resume so the customer chooses between importing as-is and a full parse.</p>
+        <p>Bulk parsing for large resume back catalogs, priced per resume so the customer chooses between importing as-is and a full parse.</p>
         <p class="status">Scoped and priced for two customers.</p>
         <p class="chips"><span>Python</span><span>Parsing API</span><span>Cost model</span></p>
       </article>
@@ -336,7 +337,7 @@
         <h4>Careers-site application form</h4>
         <p>Replaced a customer's embedded apply form with a custom one: resume parsing, multi-file upload, answers routed to custom fields. Jobs it can't serve fall back to the original form.</p>
         <p class="status">Live on the customer's careers site.</p>
-        <p class="chips"><span>JavaScript</span><span>PHP</span><span>Tokenised writes</span></p>
+        <p class="chips"><span>JavaScript</span><span>PHP</span><span>Tokenized writes</span></p>
       </article>
     </div>
 
