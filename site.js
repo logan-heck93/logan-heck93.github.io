@@ -24,6 +24,7 @@
       groups.forEach(function (els, n) {
         els.forEach(function (el) { if (el.offsetTop <= line) current = n; });
       });
+      if (max > 0 && y >= max - 4) current = links.length - 1;
       links.forEach(function (a, n) {
         if (n === current) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');

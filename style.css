@@ -175,6 +175,8 @@ figure { margin: 0; }
 .term .c { color: #8fd1c9; }
 .term .bad { color: #ffb4a8; font-weight: 600; }
 .quiet { font-size: 14px; color: var(--ink-3); margin-top: 40px; }
+.talk { border-top: 1px solid var(--line); margin-top: 48px; }
+.contact { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Practices: incidents */
 .incident { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px 10px; margin: 16px 0 24px; }
@@ -228,6 +230,8 @@ section[id], .card, h2[id] { scroll-margin-top: 72px; }
 .sitenav a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .sitenav .me { font-weight: 700; color: var(--ink); margin-right: auto; padding-left: 0; }
 .sitenav .me:hover { background: none; }
+.sitenav a.cta { color: #fff; background: var(--ink); font-weight: 600; position: sticky; right: 0; margin-left: 6px; box-shadow: -10px 0 10px rgba(251,250,247,.95); }
+.sitenav a.cta:hover, .sitenav a.cta[aria-current="true"] { color: #fff; background: var(--accent); }
 .sitenav .bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 @media (max-width: 560px) { .sitenav .me, .sitenav a[href="practices.html"] { display: none; } .sitenav .wrap { gap: 2px; } .sitenav a { padding: 6px 8px; font-size: 13.5px; } }
 
