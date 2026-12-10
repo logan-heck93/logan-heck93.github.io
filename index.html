@@ -22,7 +22,18 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap hero">
+<nav class="sitenav" aria-label="Sections" aria-hidden="true">
+  <div class="wrap">
+    <a class="me" href="#top" tabindex="-1">Logan Heck</a>
+    <a href="#trust" data-s="trust" tabindex="-1">Trust</a>
+    <a href="#lead" data-s="lead" tabindex="-1">Leadership</a>
+    <a href="#work" data-s="work scope-desk contractor-radar ai-skills" tabindex="-1">Selected work</a>
+    <a href="#range" data-s="range" tabindex="-1">Body of work</a>
+    <a href="practices.html" tabindex="-1">Working rules</a>
+  </div>
+  <span class="bar" aria-hidden="true"></span>
+</nav>
+<header class="wrap hero" id="top">
   <p class="eyebrow">Logan Heck · Charlotte, NC</p>
   <h1>I lead technical consulting teams, and I build the solutions they sell and deliver.</h1>
   <p class="lede">Scoping engines, customer dashboards, data migrations and AI workflows, built on a B2B recruiting platform's API for customers and for my own team. Customer data gets handled like it's mine.</p>
@@ -52,32 +63,32 @@
     <li>
       <h3>Dry run by default</h3>
       <p>The first run prints what it would change and writes nothing.</p>
-      <p class="proved"><span>Proof</span> Contractor Radar ships this way to every customer.</p>
+      <p class="proved"><span>Proof</span> <a href="#contractor-radar">Contractor Radar ships this way to every customer.</a></p>
     </li>
     <li>
       <h3>One-command revert</h3>
       <p>The rollback log is written as each change lands, so even an interrupted run can undo itself.</p>
-      <p class="proved"><span>Proof</span> <code>revert</code> removes every block and mark the radar has made.</p>
+      <p class="proved"><span>Proof</span> <a href="#contractor-radar"><code>revert</code> removes every block and mark the radar has made.</a></p>
     </li>
     <li>
       <h3>Test batch, then reconcile</h3>
       <p>A small batch covering every record type goes first. After each run, expected must equal loaded + skipped + errored.</p>
-      <p class="proved"><span>Proof</span> 250 rows across all 17 types before a 24,000-record restore.</p>
+      <p class="proved"><span>Proof</span> <a href="practices.html#loads">250 rows across all 17 types before a 24,000-record restore.</a></p>
     </li>
     <li>
       <h3>Scoped, short-lived keys</h3>
       <p>We set the expiry on every customer token, keys never reach logs or chat, and they're deleted at close-out.</p>
-      <p class="proved"><span>Proof</span> No direct database access without sign-off, even with credentials in hand.</p>
+      <p class="proved"><span>Proof</span> <a href="practices.html#access">No direct database access without sign-off, even with credentials in hand.</a></p>
     </li>
     <li>
       <h3>Leak scan before release</h3>
       <p>Anything customer-facing is scanned for other customers' names and key-shaped strings, and blocked if it finds one.</p>
-      <p class="proved"><span>Proof</span> Runs on every AI skill pack and every scoping answer page.</p>
+      <p class="proved"><span>Proof</span> <a href="#ai-skills">Runs on every AI skill pack and every scoping answer page.</a></p>
     </li>
     <li>
       <h3>AI suggests, code decides</h3>
       <p>Data steps are fixed rules with checks. A model only suggests, and a person confirms.</p>
-      <p class="proved"><span>Proof</span> Every AI skill that writes shows a preview and waits for approval.</p>
+      <p class="proved"><span>Proof</span> <a href="#ai-skills">Every AI skill that writes shows a preview and waits for approval.</a></p>
     </li>
   </ol>
   <p class="more"><a href="practices.html">The full working rules, and the incidents behind them →</a></p>
@@ -267,7 +278,12 @@
   <p class="eyebrow">Body of work</p>
   <h2 id="range-h">Eleven builds across the solution lifecycle.</h2>
   <p class="sub">Some for customers, some for my own team. All on the same product API, all held to the same rules.</p>
-  <div class="legend" aria-hidden="true"><span class="tag cust">Customer</span> built for a customer <span class="tag int">Internal</span> built for my team</div>
+  <div class="filter" role="group" aria-label="Filter builds">
+    <button type="button" data-f="all" aria-pressed="true">All <span class="n">11</span></button>
+    <button type="button" data-f="cust" aria-pressed="false"><span class="tag cust">Customer</span> built for a customer <span class="n">7</span></button>
+    <button type="button" data-f="int" aria-pressed="false"><span class="tag int">Internal</span> built for my team <span class="n">4</span></button>
+    <span class="shown" role="status"></span>
+  </div>
 
   <div class="stages">
     <div class="stage-col">
@@ -373,7 +389,9 @@
 <footer class="wrap foot">
   <p>Logan Heck · <a href="https://github.com/logan-heck93">github.com/logan-heck93</a></p>
   <p class="muted">All people, companies and figures in screenshots are invented demo data.</p>
+  <p class="muted updated">Last updated December 2026.</p>
 </footer>
 <script src="gallery.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
