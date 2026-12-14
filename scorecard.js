@@ -20,11 +20,13 @@
   var side = root.querySelector('.ls-side');
   var total = root.querySelector('.ls-total');
   var steps = root.querySelectorAll('.cl-steps li');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TOTAL = 342, raf, timer;
 
   function bar(s, shown) {
     return '<div class="ls-bar ' + s.k + (shown ? ' on' : '') + '">' +
       '<span class="ls-when">' + s.when + '</span>' +
-      '<span class="ls-track"><span class="ls-fill" style="--w:' + (s.days / MAX * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="ls-track"><span class="ls-ghost" aria-hidden="true"></span><span class="ls-fill" style="--w:' + (s.days / MAX * 100).toFixed(1) + '%"></span></span>' +
       '<span class="ls-n">' + (shown ? s.days + ' days' : '?') + '</span></div>';
   }
 
@@ -34,6 +36,8 @@
       li.className = step === 3 || s < step ? 'past' : s === step ? 'now' : '';
     });
     var oct = bars.querySelector('.oct');
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    oct.classList.remove('from');
     oct.classList.toggle('on', step === 3);
     oct.querySelector('.ls-n').textContent = step === 3 ? SNAP[1].days + ' days' : '?';
     total.hidden = step !== 3;
@@ -54,12 +58,36 @@
     }
   }
 
+  // October: the bar starts at Q1's length, holds a beat, then shrinks to 35,
+  // leaving a dashed outline of 72. 342 counts up alongside. Off for reduced motion.
+  function reveal() {
+    var oct = bars.querySelector('.oct');
+    var n = total.querySelector('b');
+    if (calm) { n.textContent = TOTAL; return; }
+    oct.classList.add('from');
+    void oct.offsetWidth;
+    var lab = oct.querySelector('.ls-n');
+    lab.textContent = '?';
+    timer = setTimeout(function () {
+      oct.classList.remove('from');
+      timer = setTimeout(function () { lab.textContent = SNAP[1].days + ' days'; }, 900);
+    }, 350);
+    var t0 = null;
+    n.textContent = '0';
+    raf = requestAnimationFrame(function tick(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 1100);
+      n.textContent = Math.round(TOTAL * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    });
+  }
+
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b || !root.contains(b)) return;
     if (b.classList.contains('desk-reset')) { step = 1; draw(); return; }
     var go = b.getAttribute('data-go');
-    if (go) { step = +go; draw(); }
+    if (go) { step = +go; draw(); if (step === 3) reveal(); }
   });
 
   bars.innerHTML = bar(SNAP[0], false) + bar(SNAP[1], false);

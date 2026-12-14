@@ -458,6 +458,11 @@ figure { margin: 0; }
 .ls-when { font: 500 13.5px var(--sans); color: var(--ink); }
 .ls-track { height: 30px; background: repeating-linear-gradient(90deg, var(--rule-soft) 0 1px, transparent 1px calc(100% / 8)); border-left: 1px solid var(--rule); position: relative; }
 .ls-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0 3px 3px 0; transition: width .7s cubic-bezier(.2, .7, .2, 1); }
+.ls-ghost { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border: 1.5px dashed var(--q1); border-left: 0; border-radius: 0 3px 3px 0; opacity: 0; transition: opacity .4s .3s; }
+.ls-bar.oct.on .ls-ghost { opacity: .7; }
+.ls-bar.oct .ls-fill { transition-duration: 1s; }
+.ls-bar.oct.from .ls-fill { width: 100%; background: var(--q1); transition: none; }
+.ls-bar.oct .ls-fill { transition-property: width, background-color; }
 .ls-bar.on .ls-fill { width: var(--w); }
 .ls-bar.q1 .ls-fill { background: var(--q1); }
 .ls-bar.oct .ls-fill { background: var(--oct); }
@@ -471,4 +476,4 @@ figure { margin: 0; }
 .ls-moves b { font: 600 14px var(--sans); color: var(--ink); }
 .ls-moves p { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 @media (max-width: 639px) { .ls-bar { grid-template-columns: 6.2em minmax(0, 1fr) 4.6em; gap: 8px; } .ls-n { font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { .ls-fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ls-fill, .ls-ghost { transition: none; } }
