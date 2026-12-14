@@ -147,11 +147,38 @@
         <ol class="steps">
           <li><h3>I'd ask first</h3><p>Walk me through a normal week. What do you check, what do you chase, and what falls through the cracks?</p></li>
           <li class="catch"><h3>The catch</h3><p><span class="mark">They don't need a feature. They need the workflow itself:</span> what to look at, when to act and what happens next, so one person can run the whole desk without things slipping.</p></li>
-          <li><h3>What I built</h3><p>A workflow built on rules that flags what needs action, triggers the next step, and lets a team run that part of the business inside the tools they already have.</p></li>
+          <li><h3>What I built</h3><p>The desk's rules, automated: it flags what needs action and offers the next step. Try it below.</p></li>
         </ol>
       </div>
       <aside class="mnote" aria-label="Margin note">If one person can't run it on a Monday morning, it isn't done.</aside>
     </div>
+
+    <figure class="desk" id="desk" aria-labelledby="desk-cap">
+      <div class="desk-head">
+        <p class="label"><b>Try it</b> · a contract desk, eight people</p>
+        <span class="demo-tag">Demo · invented data</span>
+      </div>
+      <div class="desk-today">
+        <label for="desk-day">Move today forward</label>
+        <input type="range" id="desk-day" min="0" max="56" step="1" value="0">
+        <output for="desk-day" id="desk-day-out">Today</output>
+      </div>
+      <p class="desk-cap" data-for="timeline">Every contract on one line. Red means it ends inside two weeks.</p>
+      <div class="desk-axis" aria-hidden="true"></div>
+      <ul class="desk-rows" aria-label="Contracts"></ul>
+      <div class="desk-low">
+        <div class="desk-money">
+          <p class="desk-cap">What the desk bills a week from today if nothing is extended. Red weeks are under 60% of where it started.</p>
+          <div class="desk-now"><b id="desk-rev">$0</b><span id="desk-rev-d"></span></div>
+          <div class="desk-cliff" aria-hidden="true"></div>
+        </div>
+        <div class="desk-todo">
+          <p class="desk-cap">What the desk would nudge you about today.</p>
+          <ul class="desk-acts" aria-live="polite"></ul>
+        </div>
+      </div>
+      <figcaption id="desk-cap" class="desk-foot">The real version runs on the agency's own records and the product's API. This one runs in your browser and resets when you leave. <button type="button" class="desk-reset">Reset</button></figcaption>
+    </figure>
 
     <details class="page" id="contractor-radar">
       <summary><span class="fold" aria-hidden="true"></span><span class="opn">Open the full page: Contractor Radar</span><span class="close">Fold the page back</span></summary>
@@ -339,6 +366,7 @@
 
 </div>
 <script src="gallery.js"></script>
+<script src="desk.js" defer></script>
 <script src="site.js"></script>
 </body>
 </html>
