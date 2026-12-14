@@ -313,12 +313,12 @@ figure { margin: 0; }
 }
 .desk-low { display: grid; gap: 8px 32px; margin-top: 10px; border-top: 1px solid var(--rule); }
 @media (min-width: 760px) { .desk-low { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
-.desk-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.desk-now b { font: 500 32px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.desk-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.desk-now b { font: 500 30px/1.1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
 .desk-now span { font: 500 12.5px var(--mono); }
 .desk-now .down { color: var(--end-ink); }
 .desk-now .up { color: var(--free-ink); }
-.desk-cliff { display: flex; align-items: flex-end; gap: 6px; height: 72px; margin: 10px 0 20px; border-bottom: 1px solid var(--rule); }
+.desk-cliff { display: flex; align-items: flex-end; gap: 6px; height: 72px; margin: 22px 0 20px; border-bottom: 1px solid var(--rule); }
 .desk-cliff .cb { flex: 1; background: var(--on); border-radius: 2px 2px 0 0; position: relative; transition: height .25s ease, background-color .25s; }
 .desk-cliff .cb.low { background: var(--end); }
 .desk-cliff em { position: absolute; top: 100%; left: 0; right: 0; text-align: center; font: 500 10px/1.8 var(--mono); font-style: normal; color: var(--ink-3); }

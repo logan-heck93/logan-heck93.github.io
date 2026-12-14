@@ -79,9 +79,11 @@
     var diff = now - base;
     revD.textContent = diff === 0 ? '' : (diff < 0 ? '−' : '+') + money(Math.abs(diff)) + ' vs. the start';
     revD.className = diff < 0 ? 'down' : 'up';
-    var max = Math.max(base, 1), bars = '';
+    var weeks = [];
+    for (var k = 0; k < 8; k++) weeks.push(billingAt(t + k * 7));
+    var max = Math.max.apply(null, weeks.concat([base, 1])), bars = '';
     for (var w = 0; w < 8; w++) {
-      var v = billingAt(t + w * 7);
+      var v = weeks[w];
       bars += '<span class="cb' + (v < base * 0.6 ? ' low' : '') + '" style="height:' + Math.max(2, v / max * 100) + '%"><em>' + (w === 0 ? 'now' : '+' + w) + '</em></span>';
     }
     cliff.innerHTML = bars;
