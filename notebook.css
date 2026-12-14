@@ -386,3 +386,8 @@ figure { margin: 0; }
 .sr-meter .confirming { background: var(--unk); }
 @media (prefers-reduced-motion: reduce) { .sr-card.in { animation: none; } }
 @media print { .sr-all { display: none; } }
+.sorter .desk-cap b { color: var(--ink); font-weight: 600; }
+.sr-card small { font: 400 12.5px/1.4 var(--sans); color: var(--ink-3); }
+.sr-card.new { border-color: var(--yes); box-shadow: 0 0 0 3px rgba(169, 191, 156, .25); }
+.sr-card.new small { color: var(--yes-ink); }
+.sr-lh span { font-style: italic; }

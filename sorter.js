@@ -7,11 +7,11 @@
   // lane: where the ledger routes it. row: the ledger line shown as evidence.
   // If "then" is set, the ask starts in Confirming and the check resolves it.
   var ASKS = [
-    { q: 'Can candidates get a text when they move to interview?', lane: 'product', row: 'Ledger row 14 · stage-change texts · proven on a test account' },
-    { q: 'We need our old placement history brought over.', lane: 'assisted', row: 'Ledger row 52 · history import · onboarding team runs it' },
-    { q: 'Can we tag people by security clearance and search on it?', lane: 'assisted', row: 'Ledger row 31 · custom fields · customer follows a guide' },
-    { q: 'Can timesheets sync both ways with our payroll system?', lane: 'engineering', row: 'No ledger row covers a two-way payroll sync · goes to product' },
-    { q: 'Will our job board posts keep our own tracking codes?', lane: 'confirming', row: 'No ledger row yet', then: 'product', thenRow: 'Ledger row 64 · added today · checked on a test account' }
+    { q: 'Can candidates get a text when they move to interview?', lane: 'product', row: 'Does this today. Tested on a test account.' },
+    { q: 'We need our old placement history brought over.', lane: 'assisted', row: 'Our onboarding team brings it over.' },
+    { q: 'Can we tag people by security clearance and search on it?', lane: 'assisted', row: 'Customer sets up a field with our guide.' },
+    { q: 'Can timesheets sync both ways with our payroll system?', lane: 'engineering', row: 'Nothing in the product does this. New work, so product decides.' },
+    { q: 'Will our job board posts keep our own tracking codes?', lane: 'confirming', row: 'Not in the ledger yet. Nobody has tested it.', then: 'product', thenRow: 'Tested just now: it works. Added to the ledger.' }
   ];
   var SAFE = { product: 1, assisted: 1 };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,8 +61,8 @@
 
     Object.keys(lanes).forEach(function (k) {
       lanes[k].innerHTML = asks.filter(function (a) { return a.lane === k; }).map(function (a) {
-        var btn = k === 'confirming' && ASKS[a.id].then ? '<button type="button" data-r="' + a.id + '">Run the check</button>' : '';
-        return '<li class="sr-card' + (a.fresh && !calm ? ' in' : '') + '"><q>' + esc(a.q) + '</q><small>' + esc(a.row) + '</small>' + btn + '</li>';
+        var btn = k === 'confirming' && ASKS[a.id].then ? '<button type="button" data-r="' + a.id + '">Test it now</button>' : '';
+        return '<li class="sr-card' + (a.fresh && !calm ? ' in' : '') + (a.row === ASKS[a.id].thenRow ? ' new' : '') + '"><q>' + esc(a.q) + '</q><small>' + esc(a.row) + '</small>' + btn + '</li>';
       }).join('');
     });
     asks.forEach(function (a) { a.fresh = false; });
@@ -76,7 +76,7 @@
     done.hidden = waiting.length > 0;
     if (!waiting.length) {
       done.innerHTML = open
-        ? '<p><b>All five checked.</b> One isn\'t known yet, so the rep says "let me check" instead of guessing. Run the check to see it resolve.</p>'
+        ? '<p><b>All five checked.</b> One answer isn\'t known yet, so the rep doesn\'t guess. Click <b>Test it now</b> in Confirming to find out.</p>'
         : '<p><b>Sorted before anything was promised.</b> The rep can say yes to ' + safe + ', and the payroll sync goes to product as a question, not a commitment.</p>';
     }
   }
