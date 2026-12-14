@@ -9,10 +9,7 @@
     { n: 'Priya S.', c: 'Harbor Health', s: -40, e: 10, r: 2400 },
     { n: 'Marcus T.', c: 'Kestrel Freight', s: -20, e: 19, r: 1900 },
     { n: 'Dana R.', c: 'Alder Bank', s: -60, e: 26, r: 3100 },
-    { n: 'Owen K.', c: 'Harbor Health', s: -10, e: 33, r: 2200 },
     { n: 'Lena M.', c: 'Northfield Energy', s: -30, e: 45, r: 2800 },
-    { n: 'Sam W.', c: 'Kestrel Freight', s: -5, e: 52, r: 1800 },
-    { n: 'Ivy C.', c: 'Alder Bank', s: -50, e: 61, r: 2600 },
     { n: 'Theo B.', c: 'Northfield Energy', s: 5, e: 75, r: 2100 }
   ];
   var SPAN = 84;      // the timeline shows 12 weeks
@@ -62,6 +59,7 @@
     out.textContent = t === 0 ? 'Today' : 'Today + ' + t + (t === 1 ? ' day' : ' days') + ' (week ' + (Math.floor(t / 7) + 1) + ')';
     slider.setAttribute('aria-valuetext', out.textContent);
     root.style.setProperty('--today', pct(t) + '%');
+    slider.style.setProperty('--fill', (t / +slider.max * 100) + '%');
 
     // Timeline rows
     rowsEl.innerHTML = people.map(function (p) {
@@ -69,7 +67,7 @@
       var left = pct(p.s), right = pct(p.e);
       var label = { on: 'on contract', ending: 'ends in ' + (p.e - t) + (p.e - t === 1 ? ' day' : ' days'), ended: 'free', soon: 'starts in ' + (p.s - t) + ' days' }[st];
       return '<li class="dr ' + st + (p.ext ? ' ext' : '') + '">' +
-        '<span class="who"><b>' + esc(p.n) + '</b><i>' + esc(p.c) + '</i></span>' +
+        '<span class="nm"><b>' + esc(p.n) + '</b><i>' + esc(p.c) + '</i></span>' +
         '<span class="track"><span class="bar' + (p.s < 0 ? ' cut' : '') + '" style="left:' + left + '%;width:' + Math.max(1.5, right - left) + '%"></span>' +
         (p.ext ? '<span class="extmark" style="left:' + pct(p.e - p.ext) + '%;width:' + (right - pct(p.e - p.ext)) + '%"></span>' : '') +
         '</span><span class="st">' + label + '</span></li>';
