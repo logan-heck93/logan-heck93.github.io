@@ -88,11 +88,38 @@
         <ol class="steps">
           <li><h3>I'd ask first</h3><p>Is this something the product does today, something we can do with help, or new engineering work?</p></li>
           <li class="catch"><h3>The catch</h3><p><span class="mark">The rep isn't really asking whether it's possible. They're asking whether they can say yes without it coming back to bite them.</span> Promises made before anyone checks become escalations later.</p></li>
-          <li><h3>What I built</h3><p>A scoping tool that checks each request against a ledger of what the product can do, and sorts it into standard, assisted or engineering before anything is promised.</p></li>
+          <li><h3>What I built</h3><p>A scoping tool that checks each request against a ledger of what the product can do, and sorts it into standard, assisted or engineering before anything is promised. Try it below.</p></li>
         </ol>
       </div>
       <aside class="mnote" aria-label="Margin note">The first ask is rarely the real ask.</aside>
     </div>
+
+    <figure class="desk sorter" id="sorter" aria-labelledby="sorter-cap">
+      <div class="desk-head">
+        <p class="label"><b>Try it</b> · five asks from one sales call</p>
+        <span class="demo-tag">Demo · invented data</span>
+      </div>
+      <p class="desk-cap">A prospect's asks, straight off the call. Check each one against the ledger before anyone says yes.</p>
+      <div class="sr-grid">
+        <div class="sr-call">
+          <p class="sr-h">On the call <span id="sr-left"></span></p>
+          <ul class="sr-inbox" aria-label="Asks still to check"></ul>
+          <div class="sr-done" hidden></div>
+          <button type="button" class="sr-all">Check them all</button>
+        </div>
+        <div class="sr-lanes" aria-live="polite">
+          <section class="sr-lane yes" data-lane="product" aria-label="In the product"><p class="sr-lh">In the product<span>Say yes.</span></p><ul></ul></section>
+          <section class="sr-lane help" data-lane="assisted" aria-label="Assisted"><p class="sr-lh">Assisted<span>Say yes, with a setup step.</span></p><ul></ul></section>
+          <section class="sr-lane eng" data-lane="engineering" aria-label="Engineering"><p class="sr-lh">Engineering<span>Don't promise. Product decides.</span></p><ul></ul></section>
+          <section class="sr-lane unk" data-lane="confirming" aria-label="Confirming"><p class="sr-lh">Confirming<span>"Let me check." It comes to me.</span></p><ul></ul></section>
+        </div>
+      </div>
+      <div class="sr-sum">
+        <div class="sr-meter" aria-hidden="true"></div>
+        <p>Safe to say yes on the call: <b id="sr-safe">0 of 5</b></p>
+      </div>
+      <figcaption id="sorter-cap" class="desk-foot">The real version checks a ledger of what the product can do, each row with its evidence and a date. This one runs in your browser and resets when you leave. <button type="button" class="desk-reset">Reset</button></figcaption>
+    </figure>
 
     <details class="page" id="scope-desk">
       <summary><span class="fold" aria-hidden="true"></span><span class="opn">Open the full page: Scope Desk</span><span class="close">Fold the page back</span></summary>
@@ -367,6 +394,7 @@
 </div>
 <script src="gallery.js"></script>
 <script src="desk.js" defer></script>
+<script src="sorter.js" defer></script>
 <script src="site.js"></script>
 </body>
 </html>
