@@ -365,6 +365,25 @@
     </div>
     <aside class="mnote" aria-label="Margin note">Follow one real record from start to finish before designing anything.</aside>
   </div>
+
+  <figure class="desk scorecard" id="scorecard" aria-labelledby="scorecard-cap">
+    <div class="desk-head">
+      <p class="label"><b>Try it</b> · the team's year</p>
+      <span class="demo-tag real">Real team results · 2026</span>
+    </div>
+    <ol class="cl-steps" aria-label="Steps">
+      <li data-s="1">Where we started</li><li data-s="2">What the team changed</li><li data-s="3">Where we are</li>
+    </ol>
+    <div class="ls-grid">
+      <div class="ls-board">
+        <p class="ls-k">Median days to close a migration</p>
+        <div class="ls-bars"></div>
+        <p class="ls-total"><b>342</b> migrations closed, January to October 2026</p>
+      </div>
+      <div class="ls-side" aria-live="polite"></div>
+    </div>
+    <figcaption id="scorecard-cap" class="desk-foot">Two snapshots, not a trend: the median for Q1 and for October. This view resets when you leave. <button type="button" class="desk-reset">Reset</button></figcaption>
+  </figure>
 </section>
 
 <!-- ===================== Also built ===================== -->
@@ -417,6 +436,7 @@
 <script src="desk.js" defer></script>
 <script src="sorter.js" defer></script>
 <script src="cleaner.js" defer></script>
+<script src="scorecard.js" defer></script>
 <script src="site.js"></script>
 </body>
 </html>

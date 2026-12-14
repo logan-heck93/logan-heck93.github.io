@@ -446,3 +446,29 @@ figure { margin: 0; }
 .cl-row > span:first-child { white-space: normal; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
 .cl-row > span:first-child b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .cl-row em { margin-left: 0; white-space: nowrap; }
+
+/* ---------- How I lead: two real snapshots, no line between them ---------- */
+.scorecard { --q1: #d9967e; --oct: #a9bf9c; --oct-ink: #557347; --keep: #a9bf9c; }
+.demo-tag.real { color: var(--oct-ink); border-color: var(--oct); border-style: solid; }
+.ls-grid { display: grid; gap: 18px; }
+@media (min-width: 760px) { .ls-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; } }
+.ls-k { font: 500 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); margin: 4px 0 14px; }
+.ls-bars { display: grid; gap: 18px; }
+.ls-bar { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 5.2em; gap: 12px; align-items: center; }
+.ls-when { font: 500 13.5px var(--sans); color: var(--ink); }
+.ls-track { height: 30px; background: repeating-linear-gradient(90deg, var(--rule-soft) 0 1px, transparent 1px calc(100% / 8)); border-left: 1px solid var(--rule); position: relative; }
+.ls-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0 3px 3px 0; transition: width .7s cubic-bezier(.2, .7, .2, 1); }
+.ls-bar.on .ls-fill { width: var(--w); }
+.ls-bar.q1 .ls-fill { background: var(--q1); }
+.ls-bar.oct .ls-fill { background: var(--oct); }
+.ls-n { font: 500 22px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.ls-bar:not(.on) .ls-n { color: var(--ink-3); }
+.ls-bar:not(.on) .ls-track { border-left-style: dashed; }
+.ls-total { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-2); }
+.ls-total b { font: 500 30px/1 var(--serif); color: var(--ink); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.ls-moves { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.ls-moves li { padding: 7px 10px; border-left: 3px solid var(--oct); background: #f1f5ee; border-radius: 3px; }
+.ls-moves b { font: 600 14px var(--sans); color: var(--ink); }
+.ls-moves p { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 639px) { .ls-bar { grid-template-columns: 6.2em minmax(0, 1fr) 4.6em; gap: 8px; } .ls-n { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .ls-fill { transition: none; } }
