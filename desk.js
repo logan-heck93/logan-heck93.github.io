@@ -96,8 +96,8 @@
         items.push('<li class="nudge warn"><p><b>' + esc(p.n) + '</b> finishes at ' + esc(p.c) + ' in ' + (p.e - t) + ' days. Extend?</p>' +
           '<span><button type="button" data-a="extend" data-i="' + p.id + '">Extend 6 weeks</button><button type="button" class="ghost" data-a="end" data-i="' + p.id + '">Let it end</button></span></li>');
       } else if (st === 'ended' && p.done !== 'put') {
-        items.push('<li class="nudge free"><p><b>' + esc(p.n) + '</b> finished at ' + esc(p.c) + ' and is free. Put them forward for the next role?</p>' +
-          '<span><button type="button" data-a="put" data-i="' + p.id + '">Put forward</button></span></li>');
+        items.push('<li class="nudge free"><p><b>' + esc(p.n) + '</b> finished at ' + esc(p.c) + ' and is free to start somewhere new.</p>' +
+          '<span><button type="button" data-a="put" data-i="' + p.id + '">Find their next role</button></span></li>');
       }
     });
     acts.innerHTML = items.length ? items.join('') : '<li class="nudge calm"><p>Nothing needs you today. Drag today forward.</p></li>';
